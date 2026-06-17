@@ -14,9 +14,13 @@ class CrawleeEngine:
     ) -> None:
         self.scoring_service = scoring_service
         self.on_asset_created = on_asset_created
-        # Set environment variables for Chromium
+        
+        # Disable Chromium sandbox limits
         os.environ['PLAYWRIGHT_CHROMIUM_ARGS'] = '--no-sandbox --disable-setuid-sandbox'
-
+        
+        # Force Crawlee core to completely ignore robots.txt globally
+        os.environ['CRAWLEE_IGNORE_ROBOTS_TXT'] = 'true'
+        
     async def run(self, job_id: str, seed_urls: List[str], max_requests: int, target_keyword: str, file_extension: str) -> None:
         crawler = CrawlerFactory.create_playwright_crawler(max_requests)
         
