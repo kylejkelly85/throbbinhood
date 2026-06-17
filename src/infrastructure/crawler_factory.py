@@ -1,4 +1,4 @@
-from crawlee import Configuration
+from crawlee.configuration import Configuration
 from crawlee.crawlers import PlaywrightCrawler, HttpCrawler
 
 class CrawlerFactory:
